@@ -334,7 +334,8 @@ const PDV = () => {
 
         const payload = {
             userId: usuario?.id,
-            tipoVenda: 'pdv',
+            tipoVenda: 'local',
+            origem: 'pdv',
             user: usuario?.nome,
             produtos: itensSelecionadosRef.current.map((item) => ({
                 produtoId: item.produtoId,
@@ -983,6 +984,7 @@ const PDV = () => {
             ? api.post(`orcamento/${obterIdRegistro(orcamentoAtual)}/finalizar`, {
                 pagamento: pagamentosAdicionados.map(montarPagamentoPayload),
                 produtoIdsIncluidos: itensSelecionados.map((item) => item.produtoId),
+                origem: 'pdv',
                 // Só tem efeito quando o token é de administrador (venda em nome de outro vendedor).
                 ...(vendedorSelecionado?.id ? { vendedorId: vendedorSelecionado.id } : {}),
                 ...(clienteId ? { clienteId } : {})
@@ -992,7 +994,8 @@ const PDV = () => {
             : api.post('venda', {
                 vendedorId: vendedorSelecionado?.id,
                 vendedorNome: vendedorSelecionado?.nome,
-                tipoVenda: 'pdv',
+                tipoVenda: 'local',
+                origem: 'pdv',
                 status: 'finalizado',
                 pagamento: pagamentosAdicionados.map(montarPagamentoPayload),
                 produtos: produtosPayload,
