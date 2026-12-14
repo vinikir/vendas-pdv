@@ -12,6 +12,7 @@ import ModalAuditoria from '../../components/ModalAuditoria/ModalAuditoria';
 import ModalAbrirOS from '../../components/ModalAbrirOS/ModalAbrirOS';
 import ModalListarOS from '../../components/ModalAbrirOS/ModalListarOS';
 import ModalFaturados from '../../components/ModalFaturados/ModalFaturados';
+import ModalPix from '../../components/ModalPix/ModalPix';
 import Modal from '../../components/modal/modal';
 import useUsuarioStore from '../../store/useUsuarioStore';
 import { useAuth } from '../../Contexts/AuthContext';
@@ -53,6 +54,8 @@ const PDV = () => {
     const [modalAberto, setModalAberto] = useState(false);
     const [mostrarPerguntaNota, setMostrarPerguntaNota] = useState(false);
     const [dadosParaNota, setDadosParaNota] = useState(null);
+    // Total em Pix da venda recém-finalizada; acima de zero abre o modal do QR Code antes da nota.
+    const [valorPixVenda, setValorPixVenda] = useState(0);
     const [gerandoNota, setGerandoNota] = useState(false);
     const [gerandoOrcamento, setGerandoOrcamento] = useState(false);
     const [mostrarModalOrcamentos, setMostrarModalOrcamentos] = useState(false);
@@ -1028,6 +1031,9 @@ const PDV = () => {
             setOsAtual(null);
             setDadosConversaoPendente(null);
             setVendedorSelecionado(null);
+            setValorPixVenda(arredondar(pagamentosAdicionados
+                .filter((p) => p.metodo === 'pix')
+                .reduce((total, p) => total + p.valor, 0)));
             setMostrarPerguntaNota(true);
         }).catch((err) => {
             setMsgFinalizar(err.response?.data?.valor || (ordemAtual ? 'Erro ao finalizar a ordem de serviço.' : emConversaoOrcamento ? 'Erro ao converter orçamento em venda.' : 'Erro ao finalizar venda.'));
@@ -2002,8 +2008,12 @@ const PDV = () => {
                     </div>
                 )
             }
+            {valorPixVenda > 0 && (
+                <ModalPix valor={valorPixVenda} onClose={() => setValorPixVenda(0)} />
+            )}
+
             {
-                mostrarPerguntaNota && (
+                mostrarPerguntaNota && valorPixVenda <= 0 && (
                     <div className="nota-overlay" onClick={(e) => { if (e.target === e.currentTarget && !gerandoNota) naoGerarNota(); }}>
                         <div className="nota-modal">
                             <div className="nota-icone-sucesso">

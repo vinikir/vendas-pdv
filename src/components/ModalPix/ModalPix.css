@@ -1,0 +1,46 @@
+.nota-modal.pix-modal {
+  width: 400px;
+  max-height: 94vh;
+  overflow-y: auto;
+}
+
+.pix-valor {
+  color: var(--accent-color);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.pix-qrcode {
+  width: 240px;
+  height: 240px;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.pix-label {
+  align-self: flex-start;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.pix-codigo {
+  width: 100%;
+  box-sizing: border-box;
+  resize: none;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--tertiary-bg);
+  color: var(--text-primary);
+  font-family: monospace;
+  font-size: 0.8rem;
+  word-break: break-all;
+  margin-bottom: 8px;
+}
+
+.pix-erro {
+  color: #ff6b6b;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
