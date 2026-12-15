@@ -2009,7 +2009,7 @@ const PDV = () => {
                 )
             }
             {valorPixVenda > 0 && (
-                <ModalPix valor={valorPixVenda} onClose={() => setValorPixVenda(0)} />
+                <ModalPix valor={valorPixVenda} referencia={dadosParaNota?.venda?.vendaId} onClose={() => setValorPixVenda(0)} />
             )}
 
             {

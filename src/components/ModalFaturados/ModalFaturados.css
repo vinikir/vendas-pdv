@@ -122,3 +122,43 @@
     padding: 8px 12px;
     margin-bottom: 12px;
 }
+
+.fat-cobranca {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.fat-cobranca > div {
+    flex: 1;
+    min-width: 260px;
+}
+
+.fat-cobranca img {
+    width: 220px;
+    height: 220px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.fat-cobranca textarea {
+    width: 100%;
+    box-sizing: border-box;
+    resize: none;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
+    background: #1a1a1a;
+    color: #fff;
+    font-family: monospace;
+    font-size: 12px;
+    word-break: break-all;
+}
+
+.fat-cobranca a {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-decoration: none;
+}

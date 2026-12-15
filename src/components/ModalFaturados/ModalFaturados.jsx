@@ -1,24 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import moment from 'moment';
 import api from '../../connection/connection';
+import CobrancaPix from './CobrancaPix';
+import { mascararValor, numeroParaValor, valorParaNumero } from './valores';
 import '../ModalAbrirOS/ModalAbrirOS.css';
 import './ModalFaturados.css';
 
 const formatarMoeda = (valor) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(valor) || 0);
 const soma = (lista) => (lista || []).reduce((acc, i) => acc + (Number(i?.valor) || 0), 0);
 const arredondar = (v) => Math.round((Number(v) || 0) * 100) / 100;
-
-// Só dígitos (centavos) -> "1.234,56"
-const mascararValor = (texto) => {
-    const digitos = String(texto || '').replace(/\D/g, '').slice(0, 9);
-    if (!digitos) return '';
-    return (parseInt(digitos, 10) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-};
-const valorParaNumero = (texto) => {
-    const digitos = String(texto || '').replace(/\D/g, '');
-    return digitos ? parseInt(digitos, 10) / 100 : 0;
-};
-const numeroParaValor = (n) => mascararValor(String(Math.round((Number(n) || 0) * 100)));
 
 const METODOS = [
     { valor: 'dinheiro', label: 'Dinheiro' },
@@ -40,7 +30,7 @@ const ModalFaturados = ({ onClose }) => {
     const [erroLista, setErroLista] = useState('');
     const [busca, setBusca] = useState('');
     const [selecionado, setSelecionado] = useState(null);
-    const [modo, setModo] = useState('receber'); // receber | desconto
+    const [modo, setModo] = useState('receber'); // receber | cobrar | desconto
 
     const [metodo, setMetodo] = useState('dinheiro');
     const [valor, setValor] = useState('');
@@ -212,10 +202,17 @@ const ModalFaturados = ({ onClose }) => {
 
                 <div className="fat-modos">
                     <button type="button" className={modo === 'receber' ? 'ativo' : ''} onClick={() => trocarModo('receber')} disabled={salvando}>Receber pagamento</button>
+                    <button type="button" className={modo === 'cobrar' ? 'ativo' : ''} onClick={() => trocarModo('cobrar')} disabled={salvando}>Cobrar por Pix</button>
                     <button type="button" className={modo === 'desconto' ? 'ativo' : ''} onClick={() => trocarModo('desconto')} disabled={salvando}>Desconto para quitar</button>
                 </div>
 
-                {modo === 'receber' ? (
+                {modo === 'cobrar' ? (
+                    <CobrancaPix
+                        key={f._id}
+                        faturado={f}
+                        onPago={(v, atualizado) => aposSalvar(`Pix de ${formatarMoeda(v)} recebido no faturado #${f.faturamentoId}.`, atualizado)}
+                    />
+                ) : modo === 'receber' ? (
                     <>
                         <div className="fat-metodos">
                             {METODOS.map((m) => (
@@ -294,7 +291,7 @@ const ModalFaturados = ({ onClose }) => {
                     {selecionado ? (
                         <>
                             <button type="button" className="aos-btn-secundario" onClick={() => setSelecionado(null)} disabled={salvando}>Voltar</button>
-                            <button
+                            {modo !== 'cobrar' && <button
                                 type="button"
                                 className="aos-btn-primario"
                                 onClick={modo === 'receber' ? receber : darDesconto}
@@ -303,7 +300,7 @@ const ModalFaturados = ({ onClose }) => {
                                 {salvando ? 'Salvando...' : modo === 'receber'
                                     ? `Receber ${valorParaNumero(valor) > 0 ? formatarMoeda(valorParaNumero(valor)) : ''}`
                                     : `Aplicar desconto ${valorParaNumero(valor) > 0 ? formatarMoeda(valorParaNumero(valor)) : ''}`}
-                            </button>
+                            </button>}
                         </>
                     ) : (
                         <button type="button" className="aos-btn-secundario" onClick={onClose}>Fechar</button>

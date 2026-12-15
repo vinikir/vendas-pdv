@@ -44,3 +44,38 @@
   font-size: 0.88rem;
   margin-bottom: 8px;
 }
+
+.pix-situacao {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.pix-situacao p {
+  margin: 0 0 8px;
+}
+
+.pix-situacao button {
+  width: 100%;
+  padding: 9px;
+  margin-top: 6px;
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.pix-situacao.pago {
+  border-color: #4caf50;
+  background-color: rgba(76, 175, 80, 0.15);
+  color: #a5d6a7;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
